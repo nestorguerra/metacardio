@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<title>Metacardio 26 · App del asistente</title>
+<meta name="description" content="App oficiosa del asistente para Metacardio 26. Agenda, ponentes, workshops y toda la información del evento de innovación cardiovascular de Daiichi Sankyo. 17-18 Abril 2026, Valencia." />
+
+<!-- Theme & PWA -->
+<meta name="theme-color" content="#E3FF04" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Metacardio 26" />
+<meta name="mobile-web-app-capable" content="yes" />
+<link rel="manifest" href="./manifest.webmanifest" />
+
+<!-- Icons -->
+<link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+<link rel="apple-touch-icon" href="./icons/icon-192.png" />
+
+<!-- Open Graph -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Metacardio 26" />
+<meta property="og:title" content="Metacardio 26 · App del asistente" />
+<meta property="og:description" content="Innovación cardiovascular sostenible. 17-18 Abril 2026, Valencia." />
+<meta property="og:image" content="./icons/og-image.png" />
+<meta property="og:url" content="./" />
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Metacardio 26" />
+<meta name="twitter:description" content="Innovación cardiovascular sostenible. 17-18 Abril 2026, Valencia." />
+
+<!-- Fonts (preconnect + display swap for performance) -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Antonio:wght@100..700&family=Mulish:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet" />
+
+<!-- Compiled Tailwind CSS -->
+<link rel="stylesheet" href="./styles.css" />
+
+<!-- Custom styles -->
+<style>
+  :root{
+    --lime:#E3FF04;
+    --lime-dark:#deda00;
+    --green:#09a04a;
+    --green-deep:#008f36;
+    --ink:#0A0C00;
+    --cream:#F6F5F3;
+  }
+  *{ -webkit-tap-highlight-color: transparent; }
+  html,body{ overscroll-behavior-y:contain; }
+  body{
+    font-family:'Mulish', system-ui, sans-serif;
+    background:#0A0C00;
+    color:#0A0C00;
+    margin:0;
+    letter-spacing:-0.005em;
+  }
+  .font-display{ font-family:'Antonio', sans-serif; text-transform:uppercase; letter-spacing:-0.01em; }
+  .no-scrollbar::-webkit-scrollbar{ display:none; }
+  .no-scrollbar{ -ms-overflow-style:none; scrollbar-width:none; }
+
+  .phone-shell{
+    width:100%;
+    max-width:430px;
+    min-height:100vh;
+    min-height:100dvh;
+    margin:0 auto;
+    background:var(--lime-dark);
+    position:relative;
+    overflow:hidden;
+    box-shadow:0 30px 80px rgba(0,0,0,.45);
+  }
+  @media(min-width:640px){
+    body{ padding:24px 0; background:radial-gradient(ellipse at top, #1a1a0d 0%, #000 70%); }
+    .phone-shell{ border-radius:44px; min-height:calc(100vh - 48px); min-height:calc(100dvh - 48px); max-height:900px; }
+  }
+
+  .bg-lime-grain{
+    background:
+      radial-gradient(circle at 10% 0%, rgba(9,160,74,.18) 0%, transparent 40%),
+      radial-gradient(circle at 100% 100%, rgba(51,169,220,.12) 0%, transparent 50%),
+      linear-gradient(180deg, var(--lime) 0%, var(--lime-dark) 100%);
+  }
+  .bg-ink-grain{
+    background:
+      radial-gradient(circle at 20% 10%, rgba(227,255,4,.08) 0%, transparent 40%),
+      radial-gradient(circle at 80% 90%, rgba(9,160,74,.12) 0%, transparent 45%),
+      linear-gradient(180deg, #0A0C00 0%, #141408 100%);
+  }
+
+  @keyframes livePulse{
+    0%{ box-shadow:0 0 0 0 rgba(227,0,0,.6); }
+    70%{ box-shadow:0 0 0 12px rgba(227,0,0,0); }
+    100%{ box-shadow:0 0 0 0 rgba(227,0,0,0); }
+  }
+  .live-dot{ animation:livePulse 1.6s infinite; }
+
+  @keyframes shimmer{
+    0%{ background-position:-200% 0; }
+    100%{ background-position:200% 0; }
+  }
+  .shimmer{
+    background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,.25) 50%, transparent 100%);
+    background-size:200% 100%;
+    animation:shimmer 2.5s infinite;
+  }
+
+  @keyframes fadeUp{
+    from{ opacity:0; transform:translateY(12px); }
+    to{ opacity:1; transform:translateY(0); }
+  }
+  .fade-up{ animation:fadeUp .5s cubic-bezier(.2,.8,.2,1) both; }
+
+  .tab-glass{
+    background: rgba(10,12,0,.78);
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    border-top: 1px solid rgba(255,255,255,.06);
+  }
+
+  .timeline::before{
+    content:'';
+    position:absolute;
+    left:30px; top:0; bottom:0;
+    width:2px;
+    background: linear-gradient(180deg, var(--ink) 0%, rgba(10,12,0,.15) 100%);
+  }
+
+  .press{ transition: transform .12s ease-out; }
+  .press:active{ transform: scale(.98); }
+
+  .scroll-y{ overflow-y:auto; -webkit-overflow-scrolling:touch; }
+
+  .progress-track{
+    height:4px; border-radius:999px;
+    background: rgba(10,12,0,.15);
+    overflow:hidden;
+  }
+  .progress-fill{
+    height:100%; background: var(--ink);
+    border-radius:999px;
+    transition: width 1s linear;
+  }
+
+  .avatar-gradient{
+    background: linear-gradient(135deg, #33a9dc 0%, #b7cc38 50%, #09a04a 100%);
+  }
+
+  .tab-active{ color: var(--lime); }
+  .tab-active .tab-icon{ background: rgba(227,255,4,.12); }
+
+  .hex{
+    clip-path: polygon(25% 5%, 75% 5%, 100% 50%, 75% 95%, 25% 95%, 0% 50%);
+  }
+
+  /* Loading splash before React hydrates */
+  #splash{
+    position:fixed; inset:0;
+    display:flex; flex-direction:column;
+    align-items:center; justify-content:center;
+    background: var(--lime-dark);
+    z-index:9999;
+    transition: opacity .4s ease;
+  }
+  #splash.hide{ opacity:0; pointer-events:none; }
+  .splash-hex{
+    width:80px; height:92px;
+    animation: splashPulse 1.2s ease-in-out infinite;
+  }
+  @keyframes splashPulse{
+    0%,100%{ transform:scale(1); opacity:1; }
+    50%{ transform:scale(1.08); opacity:.7; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Splash -->
+<div id="splash">
+  <svg class="splash-hex" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="splash-grad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#33a9dc"/>
+        <stop offset="50%" stop-color="#b7cc38"/>
+        <stop offset="100%" stop-color="#009d49"/>
+      </linearGradient>
+    </defs>
+    <path d="M50 5 L85 22 L92 55 L70 85 L30 85 L8 55 L15 22 Z" fill="url(#splash-grad)" stroke="#0A0C00" stroke-width="2.5"/>
+    <path d="M50 30 L72 52 L50 74 L28 52 Z" fill="none" stroke="#0A0C00" stroke-width="3"/>
+    <circle cx="50" cy="52" r="6" fill="#0A0C00"/>
+  </svg>
+  <p style="font-family:'Antonio', sans-serif; margin-top:16px; font-weight:700; letter-spacing:0.1em; color:#0A0C00; text-transform:uppercase;">Metacardio 26</p>
+</div>
+
+<div id="root"></div>
+
+<!-- React production builds -->
+<script crossorigin src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+
+<!-- Compiled app -->
+<script src="./app.js"></script>
+
+<!-- Hide splash + register SW -->
+<script>
+  window.addEventListener('load', function(){
+    setTimeout(function(){
+      var s = document.getElementById('splash');
+      if (s) { s.classList.add('hide'); setTimeout(function(){ s.remove(); }, 500); }
+    }, 300);
+  });
+
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function() {
+      navigator.serviceWorker.register('./sw.js').catch(function(err){
+        console.log('SW registration failed:', err);
+      });
+    });
+  }
+</script>
+
+</body>
+</html>
